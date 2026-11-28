@@ -1,0 +1,57 @@
+
+{
+  "name": "ORIOR Multi Excel Export",
+  "description": "Multi-Sheet Excel Export with formatting for SAP Analytics Cloud",
+  "version": "0.2.0",
+  "id": "com.orior.sac.multi.excel.export",
+  "newInstancePrefix": "MultiExcelExport",
+  "vendor": "ORIOR",
+  "eula": "",
+  "license": "",
+  "webcomponents": [
+    {
+      "kind": "main",
+      "tag": "orior-multi-excel-export",
+      "url": "https://orirosac.github.io/sac-excel-export-widget-v2/src/main.js",
+      "integrity": "sha256-v49x4YrCEyyhqkiN1GYTT+WUZ/3sBzCGJzVw1I7x+Og="
+    }
+  ],
+  "properties": {
+    "payload": {
+      "type": "string",
+      "default": ""
+    },
+    "fileName": {
+      "type": "string",
+      "default": "sac-multi-export.xlsx"
+    }
+  },
+  "methods": {
+    "setPayload": {
+      "description": "Set multi-sheet export data",
+      "parameters": [
+        {
+          "name": "payload",
+          "type": "string"
+        }
+      ]
+    },
+    "setFileName": {
+      "description": "Set Excel file name",
+      "parameters": [
+        {
+          "name": "fileName",
+          "type": "string"
+        }
+      ]
+    },
+    "exportExcel": {
+      "description": "Export multiple worksheets to Excel"
+    }
+  },
+  "events": {
+    "onExportError": {
+      "description": "Raised when export fails"
+    }
+  }
+}
