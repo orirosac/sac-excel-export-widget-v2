@@ -203,14 +203,6 @@
               }
             };
 
-            cell.fill = {
-              type: "pattern",
-              pattern: "solid",
-              fgColor: {
-                argb: "FF063D75"
-              }
-            };
-
             cell.alignment = {
               vertical: "middle",
               horizontal: "left"
