@@ -1,8 +1,8 @@
 
 {
   "name": "ORIOR Multi Excel Export",
-  "description": "Multi-Sheet Excel Export with formatting for SAP Analytics Cloud",
-  "version": "0.2.0",
+  "description": "Multi-Sheet Excel Export with Swiss number formatting",
+  "version": "0.2.1",
   "id": "com.orior.sac.multi.excel.export",
   "newInstancePrefix": "MultiExcelExport",
   "vendor": "ORIOR",
@@ -13,7 +13,7 @@
       "kind": "main",
       "tag": "orior-multi-excel-export",
       "url": "https://orirosac.github.io/sac-excel-export-widget-v2/src/main.js",
-      "integrity": "sha256-v49x4YrCEyyhqkiN1GYTT+WUZ/3sBzCGJzVw1I7x+Og="
+      "integrity": "sha256-150hZ85bZR6QzsA1f2il3foOw2OLYP4xDdOV+Hr8ZZk="
     }
   ],
   "properties": {
