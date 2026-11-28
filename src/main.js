@@ -1,5 +1,5 @@
 
-/* SAC Multi-Sheet Excel Export Widget v0.2.1 */
+/* SAC Multi-Sheet Excel Export Widget v0.2.2 */
 
 (function () {
   "use strict";
@@ -153,8 +153,8 @@
         const ExcelJS = await loadExcelJS();
         const workbook = new ExcelJS.Workbook();
 
-        // SCHWEIZER ZAHLENFORMAT
-        // Excel passt Trennzeichen an die Regionseinstellungen an.
+        // Schweizer Zahlenformat.
+        // Die Trennzeichen richten sich nach Excel.
         const swissNumberFormat = "#,##0.00";
 
         for (const sheetData of payload.sheets) {
@@ -181,10 +181,8 @@
             width: 22
           }));
 
-          // HEADER FORMATIEREN
-          // Nur vorhandene Spalten werden blau.
+          // WEISSER HEADER MIT SCHWARZER SCHRIFT
           const headerRow = worksheet.getRow(1);
-
           headerRow.height = 25;
 
           for (
@@ -199,6 +197,14 @@
               size: 10,
               bold: true,
               color: {
+                argb: "FF000000"
+              }
+            };
+
+            cell.fill = {
+              type: "pattern",
+              pattern: "solid",
+              fgColor: {
                 argb: "FFFFFFFF"
               }
             };
@@ -233,12 +239,15 @@
 
             const excelRow = worksheet.addRow(safeRow);
 
-            // SCHWEIZER ZAHLENFORMAT
+            // ZAHLEN UND SCHRIFT FORMATIEREN
             excelRow.eachCell(cell => {
 
               cell.font = {
                 name: "Arial",
-                size: 10
+                size: 10,
+                color: {
+                  argb: "FF000000"
+                }
               };
 
               cell.alignment = {
@@ -291,9 +300,8 @@
               }
             );
 
-            // Mindestbreite 12, Maximalbreite 45
             worksheetColumn.width = Math.min(
-              45,
+              60,
               Math.max(12, maxLength + 3)
             );
           }
@@ -339,10 +347,8 @@
           String(now.getDate()).padStart(2, "0")
         ].join("-");
 
-        const baseName = this._fileName.replace(
-          /\.xlsx$/i,
-          ""
-        );
+        const baseName = String(this._fileName)
+          .replace(/\.xlsx$/i, "");
 
         const fileName =
           baseName + "_" + dateString + ".xlsx";
